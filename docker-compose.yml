@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: univ
+      POSTGRES_PASSWORD: univpass
+      POSTGRES_DB: univdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://univ:univpass@db:5432/univdb
+      ADMIN_USER: hadjer
+      ADMIN_PASSWORD: mama123
+      SECRET_KEY: univ-secret
+    depends_on:
+      - db
+volumes:
+  pgdata:

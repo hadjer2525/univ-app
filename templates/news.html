@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Annonces</h1>
+{% for t, c, d in items %}
+<div class="card"><b>{{ t }}</b> <small>({{ d.strftime('%d/%m/%Y') }})</small><p>{{ c }}</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Universite</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}
+nav{background:#1e3a5f;padding:12px}
+nav a{color:#fff;margin-right:18px;text-decoration:none}
+.c{max-width:800px;margin:20px auto;background:#fff;padding:20px;border-radius:6px}
+.card{border-bottom:1px solid #ddd;padding:10px 0}
+input,textarea{width:100%;margin:4px 0;padding:6px;box-sizing:border-box}
+button{padding:6px 12px}
+</style>
+</head>
+<body>
+<nav>
+<a href="/">Accueil</a>
+<a href="/departments">Departements</a>
+<a href="/news">Annonces</a>
+<a href="/admin">Administration</a>
+</nav>
+<div class="c">{% block content %}{% endblock %}</div>
+</body>
+</html>

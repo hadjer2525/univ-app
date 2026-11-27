@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Departements</h1>
+{% for n, d in deps %}
+<div class="card"><b>{{ n }}</b><p>{{ d }}</p></div>
+{% endfor %}
+{% endblock %}

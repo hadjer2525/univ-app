@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Administration</h1>
+<a href="/logout">Deconnexion</a>
+<h2>Ajouter une annonce</h2>
+<form method="post" action="/admin/add">
+<input name="title" placeholder="Titre" required>
+<textarea name="content" placeholder="Contenu" required></textarea>
+<button>Ajouter</button>
+</form>
+<h2>Annonces existantes</h2>
+{% for id, t, c in items %}
+<div class="card">
+<form method="post" action="/admin/edit/{{ id }}">
+<input name="title" value="{{ t }}">
+<textarea name="content">{{ c }}</textarea>
+<button>Modifier</button>
+</form>
+<form method="post" action="/admin/delete/{{ id }}">
+<button style="color:red">Supprimer</button>
+</form>
+</div>
+{% endfor %}
+{% endblock %}
